@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edward Tirtanata & James Prananto - Founders Kopi Kenangan</title>
+    <!-- Font Awesome untuk icon sosial media -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #A0522D;
+            --light-color: #F5F5DC;
+            --dark-color: #3E2723;
+            --text-color: #333;
+            --white: #ffffff;
+            --cream: #FFF8E1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f9f7f0 0%, #e8e1c9 100%);
+            background-attachment: fixed;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: var(--white);
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.3s, transform 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(62, 39, 35, 0.85), rgba(139, 69, 19, 0.9)), 
+                        url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1200&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-color);
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+            border: 2px solid var(--white);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.6);
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+            font-size: 1.1rem;
+        }
+
+        /* Title Section */
+        .title-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .title-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+        }
+
+        .title-section p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* Journey Section */
+        .journey {
+            background-color: var(--cream);
+        }
+
+        .journey-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(62, 39, 35, 0.1);
+            margin-top: 2rem;
+        }
+
+        .journey-text p {
+            margin-bottom: 1.8rem;
+            font-size: 1.1rem;
+            color: #444;
+            text-align: justify;
+        }
+
+        .journey-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .journey-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            height: 100%;
+        }
+
+        .journey-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* Lessons Section */
+        .lessons {
+            background-color: var(--white);
+        }
+
+        .lessons-list {
+            margin-top: 2.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .lesson-item {
+            background: linear-gradient(135deg, var(--light-color), #e8e1c9);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(62, 39, 35, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .lesson-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(62, 39, 35, 0.15);
+        }
+
+        .lesson-item h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lesson-item h3::before {
+            content: '☕';
+            font-size: 1.3rem;
+        }
+
+        .lesson-item p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Conclusion Section */
+        .conclusion {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+        }
+
+        .conclusion .section-title h2 {
+            color: var(--white);
+        }
+
+        .conclusion .section-title p {
+            color: rgba(255,255,255,0.85);
+        }
+
+        .conclusion-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 3rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+        }
+
+        .conclusion-text p {
+            margin-bottom: 1.8rem;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        .conclusion-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--secondary-color);
+            font-style: italic;
+            font-size: 1.15rem;
+        }
+
+        .conclusion-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            height: 100%;
+        }
+
+        .conclusion-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Image Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 3.5rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: color 0.3s, transform 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 1.5rem 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                gap: 1.5rem;
+            }
+
+            .nav-links.show {
+                display: flex !important;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .journey-content,
+            .conclusion-content {
+                grid-template-columns: 1fr;
+            }
+
+            .title-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .logo {
+                font-size: 2.2rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            .social-links {
+                gap: 1.2rem;
+            }
+
+            .social-links a {
+                font-size: 1.5rem;
+            }
+
+            .title-section h1 {
+                font-size: 2rem;
+            }
+
+            .lessons-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-content">
+            <div class="logo">KOPI KENANGAN</div>
+            <p class="tagline">Membawa Kenangan dalam Setiap Teguk Kopi Indonesia</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-mobile" style="font-weight: bold; font-size: 1.3rem;">KOPI KENANGAN</div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#title">Judul</a></li>
+                <li><a href="#journey">Perjalanan</a></li>
+                <li><a href="#lessons">Pelajaran</a></li>
+                <li><a href="#conclusion">Kesimpulan</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Title Section -->
+    <section class="title-section" id="title">
+        <div class="container">
+            <h1>Dari Mimpi ke Realitas: Kisah Sukses Edward Tirtanata & James Prananto</h1>
+            <p>Dua Visioner yang Mengubah Wajah Industri Kopi Indonesia</p>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section class="journey" id="journey">
+        <div class="container">
+            <div class="section-title">
+                <h2>Perjalanan Hidup</h2>
+                <p>Kisah perjuangan membangun imperium kopi Indonesia</p>
+            </div>
+            <div class="journey-content">
+                <div class="journey-text animate">
+                    <p><strong>Awal Perjalanan dan Visi Besar</strong><br>
+                    Perjalanan Edward Tirtanata dan James Prananto dalam membangun Kopi Kenangan dimulai pada tahun 2015, ketika mereka melihat peluang besar di industri kopi Indonesia yang masih didominasi oleh pemain asing. Edward, yang sebelumnya telah sukses dengan J.CO Donuts & Coffee, memiliki visi untuk menciptakan brand kopi yang benar-benar Indonesia, dengan harga terjangkau namun kualitas premium. Bersama James yang membawa pengalaman di bidang operasional dan sistem, mereka mulai merintis bisnis ini dari nol dengan modal awal yang terbatas.</p>
+                    
+                    <p><strong>Merintis dari Nol dengan Strategi yang Tepat</strong><br>
+                    Tantangan pertama yang mereka hadapi adalah menciptakan formula bisnis yang tepat. Mereka melakukan riset mendalam tentang preferensi konsumen Indonesia, mulai dari rasa kopi yang disukai hingga harga yang terjangkau. Edward dan James memutuskan untuk fokus pada kopi lokal Indonesia yang berkualitas tinggi, namun dengan harga yang kompetitif. Mereka juga memperhatikan aspek kenyamanan dan suasana tempat yang membuat pelanggan betah berlama-lama - sebuah konsep yang kemudian menjadi ciri khas Kopi Kenangan.</p>
+                    
+                    <p><strong>Menghadapi Tantangan dan Membangun Fondasi</strong><br>
+                    Perjalanan mereka tidak selalu mulus. Di awal berdirinya, Kopi Kenangan sempat menghadapi berbagai tantangan, mulai dari persaingan ketat dengan brand internasional hingga kesulitan dalam mencari lokasi strategis. Namun, dengan ketekunan dan strategi yang tepat, mereka berhasil membuka gerai pertama di Jakarta Selatan pada tahun 2016. Respon pasar sangat positif, dan dalam waktu singkat, antrean panjang menjadi pemandangan biasa di setiap gerai Kopi Kenangan yang baru dibuka.</p>
+                    
+                    <p><strong>Ekspansi dan Menjadi Pemimpin Pasar</strong><br>
+                    Kesuksesan awal ini mendorong mereka untuk melakukan ekspansi agresif ke seluruh Indonesia. Dengan sistem franchise yang terstruktur dan kualitas yang konsisten, Kopi Kenangan berhasil membuka ratusan gerai dalam waktu singkat. Edward dan James juga terus berinovasi dengan meluncurkan berbagai varian menu baru, program loyalitas pelanggan, dan teknologi digital seperti aplikasi mobile yang memudahkan pemesanan. Hingga saat ini, Kopi Kenangan telah menjadi salah satu brand kopi terbesar di Indonesia dengan valuasi miliaran dolar.</p>
+                </div>
+                <div class="journey-image animate delay-1">
+                    <img src="https://images.unsplash.com/photo-1559056195-29fe919c8b14?w=600&h=400&fit=crop&q=80" alt="Kopi Kenangan Store">
+                    <div class="image-caption">Gerai Kopi Kenangan yang selalu ramai pengunjung</div>
+                </div>
+            </div>
+
+            <div class="gallery">
+                <div class="gallery-item animate delay-2">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=300&fit=crop&q=80" alt="Coffee Beans">
+                    <div class="image-caption">Kualitas kopi lokal Indonesia</div>
+                </div>
+                <div class="gallery-item animate delay-3">
+                    <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=400&h=300&fit=crop&q=80" alt="Coffee Shop Interior">
+                    <div class="image-caption">Suasana nyaman di gerai Kopi Kenangan</div>
+                </div>
+                <div class="gallery-item animate delay-4">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop&q=80" alt="Barista">
+                    <div class="image-caption">Tim barista profesional</div>
+                </div>
+                <div class="gallery-item animate">
+                    <img src="https://images.unsplash.com/photo-1600363104344-39c6f8f98a54?w=400&h=300&fit=crop&q=80" alt="Coffee Cup">
+                    <div class="image-caption">Produk signature Kopi Kenangan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lessons Section -->
+    <section class="lessons" id="lessons">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pelajaran Berharga</h2>
+                <p>Insight dan wisdom dari perjalanan bisnis mereka</p>
+            </div>
+            <div class="lessons-list">
+                <div class="lesson-item animate delay-1">
+                    <h3>Memahami Pasar Lokal adalah Kunci</h3>
+                    <p>Edward dan James memahami bahwa untuk bersaing dengan brand internasional, mereka harus menciptakan produk yang benar-benar sesuai dengan selera dan kebiasaan konsumen Indonesia. Mereka tidak sekadar meniru konsep kopi Barat, tetapi menciptakan pengalaman kopi yang familiar namun tetap modern bagi masyarakat Indonesia. Ini membuktikan bahwa keberhasilan bisnis seringkali datang dari pemahaman mendalam tentang kebutuhan dan preferensi lokal.</p>
+                </div>
+                <div class="lesson-item animate delay-2">
+                    <h3>Kolaborasi yang Komplementer Menciptakan Kekuatan</h3>
+                    <p>Kemitraan antara Edward dan James menunjukkan bagaimana dua kepribadian yang berbeda namun saling melengkapi dapat menciptakan sinergi yang luar biasa. Edward dengan visi brand dan marketing-nya, dipadukan dengan keahlian James dalam operasional dan sistem, membentuk fondasi bisnis yang solid dan seimbang. Pelajaran ini mengajarkan kita bahwa tim yang baik tidak harus terdiri dari orang-orang yang sama, tetapi orang-orang yang saling melengkapi kelebihan dan kekurangan masing-masing.</p>
+                </div>
+                <div class="lesson-item animate delay-3">
+                    <h3>Konsistensi Kualitas adalah Investasi Jangka Panjang</h3>
+                    <p>Meskipun menawarkan harga yang terjangkau, Edward dan James tidak pernah berkompromi pada kualitas. Mereka memastikan setiap cangkir kopi yang disajikan memiliki standar yang sama di seluruh gerai, menciptakan kepercayaan dan loyalitas pelanggan yang kuat. Ini membuktikan bahwa harga murah tidak harus berarti kualitas rendah, dan konsistensi adalah kunci membangun reputasi brand yang kuat.</p>
+                </div>
+                <div class="lesson-item animate delay-4">
+                    <h3>Keberanian Mengambil Risiko dengan Perhitungan</h3>
+                    <p>Masuk ke industri yang sudah dipenuhi pemain besar membutuhkan keberanian luar biasa. Namun, Edward dan James tidak asal nekat - mereka melakukan riset mendalam, perencanaan matang, dan eksekusi yang tepat sebelum mengambil setiap langkah besar dalam pengembangan bisnis. Mereka membuktikan bahwa entrepreneur yang sukses adalah mereka yang berani mengambil risiko, tetapi dengan perhitungan dan persiapan yang matang.</p>
+                </div>
+                <div class="lesson-item animate">
+                    <h3>Inovasi Terus-Menerus adalah Nafas Bisnis</h3>
+                    <p>Edward dan James tidak pernah berpuas diri dengan kesuksesan awal. Mereka terus berinovasi dalam menu, layanan, dan teknologi untuk tetap relevan dan kompetitif. Dari aplikasi mobile hingga program loyalitas, mereka selalu mencari cara untuk meningkatkan pengalaman pelanggan. Pelajaran ini mengajarkan kita bahwa dalam dunia bisnis yang dinamis, stagnasi berarti kemunduran, dan inovasi adalah kunci untuk tetap bertahan dan berkembang.</p>
+                </div>
+                <div class="lesson-item animate delay-1">
+                    <h3>Membangun Komunitas Lebih Kuat dari Sekadar Transaksi</h3>
+                    <p>Kopi Kenangan berhasil menciptakan lebih dari sekadar tempat minum kopi - mereka membangun komunitas dan pengalaman. Dengan suasana yang nyaman, harga yang terjangkau, dan pelayanan yang ramah, mereka menciptakan tempat di mana orang-orang ingin berkumpul, bekerja, dan bersosialisasi. Ini menunjukkan bahwa bisnis yang sukses adalah yang memahami bahwa mereka tidak hanya menjual produk, tetapi menciptakan pengalaman dan nilai bagi pelanggan mereka.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section class="conclusion" id="conclusion">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kesimpulan</h2>
+                <p>Refleksi dari perjalanan luar biasa dua entrepreneur Indonesia</p>
+            </div>
+            <div class="conclusion-content">
+                <div class="conclusion-text animate">
+                    <p>Perjalanan Edward Tirtanata dan James Prananto dalam membangun Kopi Kenangan adalah bukti nyata bahwa mimpi besar dapat diwujudkan dengan kerja keras, strategi yang tepat, dan kolaborasi yang solid. Mereka berhasil mengubah industri kopi Indonesia yang selama ini didominasi oleh brand asing menjadi arena di mana brand lokal dapat bersaing dan bahkan unggul. Kesuksesan mereka tidak datang secara instan, tetapi melalui proses panjang yang penuh tantangan, pembelajaran, dan adaptasi.</p>
+                    
+                    <p>Kisah mereka menginspirasi banyak entrepreneur muda Indonesia untuk berani bermimpi besar dan membangun bisnis yang tidak hanya menguntungkan secara finansial, tetapi juga memberikan dampak positif bagi masyarakat. Edward dan James membuktikan bahwa dengan memahami pasar lokal, menjaga kualitas, dan terus berinovasi, brand Indonesia dapat bersaing di level global. Mereka telah meletakkan fondasi yang kuat bagi generasi entrepreneur berikutnya untuk melanjutkan semangat kewirausahaan dan membawa nama Indonesia ke kancah internasional.</p>
+                    
+                    <div class="highlight">
+                        "Kesuksesan bukanlah tentang seberapa cepat Anda mencapai tujuan, tetapi tentang seberapa kuat fondasi yang Anda bangun dan seberapa besar dampak yang Anda berikan bagi orang lain."
+                    </div>
+                </div>
+                <div class="conclusion-image animate delay-1">
+                    <img src="https://images.unsplash.com/photo-1570106772189-4e39d6e3c647?w=600&h=400&fit=crop&q=80" alt="Success Story">
+                    <div class="image-caption">Kisah sukses yang menginspirasi generasi muda</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">KOPI KENANGAN</div>
+            <p>Menginspirasi Entrepreneur Muda Indonesia</p>
+            <div class="social-links">
+                <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">
+                &copy; 2024 Studi Kasus Entrepreneur - Edward Tirtanata & James Prananto<br>
+                Inspirasi dari Perjalanan Kopi Kenangan
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling untuk navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    // Tutup mobile menu jika terbuka
+                    const navLinks = document.getElementById('navLinks');
+                    navLinks.classList.remove('show');
+                    
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const animateElements = document.querySelectorAll('.animate');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            animateElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
